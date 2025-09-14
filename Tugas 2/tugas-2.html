@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grafika Komputer: Tugas 2</title>
+<style>
+	body {
+		background-color: #E8E8E8;
+	}
+	canvas {
+		background-color: #E0FFFF;
+		display: block;
+	}
+	#canvasholder {
+		border:2px solid black;
+		float: left;
+	}
+</style>
+<script>
+let g;
+
+const fishColor = {
+	yellow: [
+		"#F4A360", "#FFD600", "#A0522D",
+		"#B8860A", "#B8860A", "#B8860A",
+		"#B8860A", "#F4A360", "#B8860A"
+	],
+	green: [
+		"#3CB371", "#90EE90", "#3CB371",
+		"#008000", "#008000", "#90EE90",
+		"#90EE90", "#3CB371", "#008000"
+	],
+	purple: [
+		"#9370DB", "#663399", "#9370DB",
+		"#4A0082", "#4A0082", "#663399",
+		"#663399", "#9370DB", "#4A0082"
+	],
+	red: [
+		"#FFA07A", "#FA8072", "#A0522D",
+		"#CD5C5C", "#CD5C5C", "#A0522D",
+		"#FA8072", "#FFA07A", "#CD5C5C"
+	]
+}
+
+function drawTriangle(p1, p2, p3, fillStyle) {
+	g.beginPath();
+	g.moveTo(p1[0], p1[1]);
+	g.lineTo(p2[0], p2[1]);
+	g.lineTo(p3[0], p3[1]);
+	g.closePath();
+	g.fillStyle = fillStyle;
+	g.fill();
+	g.stroke();
+}
+
+function drawFish(color) {
+	drawTriangle([27, 18], [35, 35], [0, 44], color[0]);
+	drawTriangle([27, 18], [35, 35], [61, 18], color[1]);
+	drawTriangle([35, 44], [35, 35], [61, 18], color[2]);
+	drawTriangle([35, 44], [35, 35], [0, 44], color[3]);
+	drawTriangle([27, 18], [9, 27], [0, 44], color[4]);
+	drawTriangle([35, 44], [53, 44], [44, 36], color[5]);
+	drawTriangle([27, 18], [35, 18], [35, 0], color[6]);
+	drawTriangle([80, 36], [71, 18], [61, 18], color[7]);
+	drawTriangle([80, 0], [71, 18], [61, 18], color[8]);
+}
+
+function drawWhale() {
+	drawTriangle([0, 25], [25, 12], [50, 50], "#B0C4DE");
+	drawTriangle([125, 38], [25, 12], [50, 50], "#AFEEEE");
+	drawTriangle([125, 38], [125, 50], [50, 50], "#ADD8E6");
+	drawTriangle([125, 75], [125, 50], [50, 50], "#FFFFFF");
+	drawTriangle([125, 75], [75, 75], [50, 50], "#AFE0E6");
+	drawTriangle([12, 62], [75, 75], [50, 50], "#E0FFFF");
+	drawTriangle([12, 62], [0, 25], [50, 50], "#ADD8E6");
+	drawTriangle([12, 62], [75, 75], [50, 100], "#AFE0E6");
+	drawTriangle([125, 75], [75, 75], [50, 100], "#87CEFA");
+	drawTriangle([125, 75], [125, 100], [50, 100], "#6495ED");
+	drawTriangle([125, 38], [125, 50], [175, 62], "#02FFFF");
+	drawTriangle([125, 38], [175, 62], [175, 50], "#00BFFF");
+	drawTriangle([150, 100], [125, 50], [175, 62], "#008B8B");
+	drawTriangle([150, 100], [125, 50], [125, 100], "#87CEFA");
+	drawTriangle([150, 100], [175, 100], [175, 62], "#1E90FE");
+	drawTriangle([150, 100], [175, 100], [175, 138], "#20B1AA");
+	drawTriangle([150, 100], [150, 138], [175, 138], "#5F9EA0");
+	drawTriangle([150, 100], [150, 138], [100, 100], "#48D1CC");
+	drawTriangle([100, 125], [150, 138], [100, 100], "#B0C4DE");
+	drawTriangle([100, 125], [50, 100], [100, 100], "#87CEFA");
+	drawTriangle([175, 200], [150, 138], [175, 138], "#00CED1");
+	drawTriangle([175, 200], [200, 225], [175, 138], "#7FFFD4");
+	drawTriangle([212, 138], [175, 100], [175, 138], "#20B1AA");
+	drawTriangle([212, 138], [175, 100], [225, 100], "#8FBC8E");
+	drawTriangle([212, 138], [275, 150], [225, 100], "#87CEEB");
+	drawTriangle([212, 138], [275, 150], [250, 175], "#AFE0E6");
+	drawTriangle([287, 188], [275, 150], [250, 175], "#F5FFFA");
+	drawTriangle([287, 188], [275, 150], [300, 175], "#E0FFFF");
+	drawTriangle([175, 50], [175, 100], [225, 100], "#66CDAB");
+	drawTriangle([175, 50], [250, 75], [225, 100], "#008B8B");
+	drawTriangle([275, 112], [250, 75], [225, 100], "#008080");
+	drawTriangle([275, 112], [250, 125], [225, 100], "#4169E1");
+	drawTriangle([175, 50], [250, 75], [225, 50], "#7FFFD4");
+	drawTriangle([262, 50], [250, 75], [225, 50], "#0101CD");
+	drawTriangle([262, 50], [250, 37], [225, 50], "#000080");
+	drawTriangle([275, 112], [262, 50], [250, 75], "#48D1CC");
+	drawTriangle([275, 112], [262, 50], [300, 75], "#4682B4");
+	drawTriangle([300, 50], [262, 50], [300, 75], "#4169E1");
+	drawTriangle([300, 50], [262, 50], [300, 25], "#0000FF");
+	drawTriangle([300, 25], [300, 75], [325, 37], "#008B8B");
+	drawTriangle([300, 25], [325, 25], [325, 37], "#0101CD");
+	drawTriangle([300, 25], [325, 25], [275, 0], "#191970");
+	drawTriangle([325, 25], [325, 37], [387, 12], "#000080");
+}
+
+function drawPlants() {
+	drawTriangle([0, 48], [13, 35], [38, 60], "#3CB371");
+	drawTriangle([25, 22], [38, 22], [38, 60], "#20B1AA");
+	drawTriangle([50, 22], [63, 22], [38, 60], "#3CB371");
+	drawTriangle([76, 48], [63, 35], [38, 60], "#20B1AA");
+	drawTriangle([100, 15], [130, 15], [115, 0], "#F08080");
+	drawTriangle([100, 45], [130, 45], [115, 30], "#F08080");
+	drawTriangle([100, 15], [115, 15], [115, 30], "#E9967A");
+	drawTriangle([130, 15], [115, 15], [115, 30], "#FF7F4F");
+	drawTriangle([100, 45], [115, 45], [115, 60], "#FF7F4F");
+	drawTriangle([130, 45], [115, 45], [115, 60], "#E9967A");
+}
+
+function draw() {
+	g.lineWidth = 0.5;
+
+	g.save();
+	g.translate(34, 284);
+	drawFish(fishColor.yellow);
+	g.restore();
+
+	g.save();
+	g.translate(180, 330);
+	g.scale(0.55, 0.55);
+	drawFish(fishColor.yellow);
+	g.restore();
+
+	g.save();
+	g.translate(455, 130);
+	g.scale(0.55, 0.55);
+	drawFish(fishColor.yellow);
+	g.restore();
+
+	g.save();
+	g.translate(530, 30);
+	g.scale(0.55, 0.55);
+	drawFish(fishColor.yellow);
+	g.restore();
+
+	g.save();
+	g.translate(70, 357);
+	g.scale(0.85, 0.85)
+	drawFish(fishColor.green);
+	g.restore();
+
+	g.save();
+	g.translate(531, 119);
+	g.scale(0.66, 0.66)
+	drawFish(fishColor.green);
+	g.restore();
+
+	g.save();
+	g.translate(156, 381);
+	g.scale(0.66, 0.66)
+	drawFish(fishColor.purple);
+	g.restore();
+
+	g.save();
+	g.translate(505, 68);
+	g.scale(0.55, 0.55)
+	drawFish(fishColor.purple);
+	g.restore();
+
+	g.save();
+	g.translate(81, 456);
+	g.scale(0.66, 0.66)
+	drawFish(fishColor.red);
+	g.restore();
+
+	g.save();
+	g.translate(431, 56);
+	g.scale(0.66, 0.66)
+	drawFish(fishColor.red);
+	g.restore();
+
+	g.save();
+	g.translate(75, 100);
+	drawWhale();
+	g.restore();
+
+	g.save();
+	g.translate(340, 275);
+	g.scale(0.6, 0.6);
+	drawWhale();
+	g.restore();
+
+	g.save();
+	g.translate(12, 540);
+	drawPlants();
+	g.restore();
+
+	g.save();
+	g.translate(162, 540);
+	drawPlants();
+	g.restore();
+
+	g.save();
+	g.translate(312, 540);
+	drawPlants();
+	g.restore();
+
+	g.save();
+	g.translate(462, 540);
+	drawPlants();
+	g.restore();
+}
+
+function init() {
+	try {
+		let canvas = document.getElementById("canvas");
+		g = canvas.getContext("2d");
+	} catch(e) {
+		document.getElementById("canvasholder").innerHTML =
+			"<p>Canvas graphics is not supported.<br>" +
+			"An error occurred while initializing graphics.</p>";
+		return;
+	}
+	draw();
+}
+
+window.onload = init;
+</script>
+</head>
+<body> 
+<h2>Grafika Komputer: Tugas 2</h2>
+<p>Nama: I Gusti Ngurah Arya Sudewa</p>
+<p>NRP: 5025231030</p>
+<p>Kelas: Grafika Komputer (C)</p>
+
+<noscript>
+	<p>JavaScript is required to use this page.</p>
+</noscript>
+
+<div id="canvasholder">
+	<canvas id="canvas" width="600" height="600">
+		Canvas not supported.
+	</canvas>
+</div>
+</body>
+</html>
